@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aligatour and Travel - Perjalanan Wisata Terbaik Anda</title>
+
+  <!-- Google Fonts: Montserrat & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome untuk Ikon Sosial Media & UI -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- File CSS Terpisah -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header>
+    <!-- LOGO POJOK KIRI ATAS -->
+    <a href="index.html">
+      <img src="gallery/logo.jpg" alt="Logo Aligatour" class="header-logo" />
+    </a>
+
+    <!-- NAVIGASI DI HALAMAN UTAMA -->
+    <nav class="main-nav">
+      <a href="aboutus.html" class="nav-link">Tentang Kami</a>
+    </nav>
+
+    <h1>ALIGATOUR AND TRAVEL</h1>
+    <p>Solusi perjalanan wisata terbaik dan nyaman di Malang, Bromo, dan sekitarnya. Temukan pengalaman liburan tak terlupakan bersama kami!</p>
+
+    <!-- CARI PAKET TRIP -->
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Cari paket trip impian Anda..." />
+      <button onclick="searchTrip()"><i class="fas fa-search"></i></button>
+    </div>
+  </header>
+
+  <!-- PAKET TRIP SECTION -->
+  <div class="container" id="paket-trip">
+    <div class="section-title">
+      <h2>Pilihan Paket Trip</h2>
+      <p>Pilih tanggal keberangkatan dan klik pada paket untuk melihat detail opsi layanan serta melakukan pemesanan</p>
+    </div>
+
+    <div class="trip-grid" id="tripGrid">
+
+      <!-- 1. Shuttle Ranupani -->
+      <div class="trip-card" onclick="openTripModal('shuttle-ranupani')" data-images='["gallery/shuttle1.jpg", "gallery/shuttle2.jpg"]'>
+        <div class="card-img-container">
+          <img src="gallery/shuttle1.jpg" alt="Shuttle Ranupani" class="card-img">
+        </div>
+        <div class="trip-info">
+          <div class="trip-title">Shuttle Ranupani</div>
+          <div class="trip-desc">Transportasi shuttle aman dan nyaman menuju basecamp pendakian Ranupane.</div>
+          <div class="trip-price">Mulai Rp 800.000 / mobil</div>
+          <button class="btn-detail">Lihat Pilihan Paket</button>
+        </div>
+      </div>
+
+      <!-- 2. City Tour Malang - Batu -->
+      <div class="trip-card" onclick="openTripModal('city-tour')" data-images='["gallery/citytour1.jpg", "gallery/citytour5.jpg", "gallery/citytour7.jpg", "gallery/citytour8.jpg"]'>
+        <div class="card-img-container">
+          <img src="gallery/citytour7.jpg" alt="City Tour Malang Batu" class="card-img">
+        </div>
+        <div class="trip-info">
+          <div class="trip-title">City Tour Malang - Batu</div>
+          <div class="trip-desc">Keliling destinasi hits, wisata petik apel, Museum Angkut, Coban Rondo, dan sekitarnya.</div>
+          <div class="trip-price">Mulai Rp 500.000 / hari</div>
+          <button class="btn-detail">Lihat Pilihan Paket</button>
+        </div>
+      </div>
+
+      <!-- 3. Private Bromo -->
+      <div class="trip-card" onclick="openTripModal('private-bromo')" data-images='["gallery/bromo1.jpg", "gallery/bromo2.jpg", "gallery/bromo3.jpg", "gallery/bromo4.jpg"]'>
+        <div class="card-img-container">
+          <img src="gallery/bromo1.jpg" alt="Private Bromo" class="card-img">
+        </div>
+        <div class="trip-info">
+          <div class="trip-title">Private Bromo</div>
+          <div class="trip-desc">Nikmati sunrise Bromo, Kawah Bromo, Pasir Berbisik, dan Savana dengan Jeep.</div>
+          <div class="trip-price">Mulai Rp 1.800.000 / group</div>
+          <button class="btn-detail">Lihat Pilihan Paket</button>
+        </div>
+      </div>
+
+      <!-- 4. Private Ranu Kumbolo -->
+      <div class="trip-card" onclick="openTripModal('ranu-kumbolo')" data-images='["gallery/rakum1.jpg", "gallery/rakum2.jpg", "gallery/rakum3.jpg"]'>
+        <div class="card-img-container">
+          <img src="gallery/rakum3.jpg" alt="Private Ranu Kumbolo" class="card-img">
+        </div>
+        <div class="trip-info">
+          <div class="trip-title">Private Ranu Kumbolo</div>
+          <div class="trip-desc">Pengalaman trekking & camping privat menikmati keindahan Danau Ranu Kumbolo.</div>
+          <div class="trip-price">Mulai Rp 1.400.000 / orang</div>
+          <button class="btn-detail">Lihat Pilihan Paket</button>
+        </div>
+      </div>
+
+      <!-- 5. Tumpak Sewu -->
+      <div class="trip-card" onclick="openTripModal('tumpak-sewu')" data-images='["gallery/waterfall1.jpg", "gallery/waterfall2.jpg", "gallery/waterfall4.jpg"]'>
+        <div class="card-img-container">
+          <img src="gallery/waterfall1.jpg" alt="Tumpak Sewu" class="card-img">
+        </div>
+        <div class="trip-info">
+          <div class="trip-title">Tumpak Sewu</div>
+          <div class="trip-desc">Petualangan menuju Air Terjun Tumpak Sewu & Goa Tetes yang menakjubkan.</div>
+          <div class="trip-price">Mulai Rp 400.000 / orang</div>
+          <button class="btn-detail">Lihat Pilihan Paket</button>
+        </div>
+      </div>
+
+      <!-- 6. Private Ranu Regulo -->
+      <div class="trip-card" onclick="openTripModal('ranu-regulo')" data-images='["gallery/regulo1.jpg", "gallery/regulo2.jpg", "gallery/regulo3.jpg", "gallery/regulo4.jpg"]'>
+        <div class="card-img-container">
+          <img src="gallery/regulo1.jpg" alt="Private Ranu Regulo" class="card-img">
+        </div>
+        <div class="trip-info">
+          <div class="trip-title">Private Ranu Regulo</div>
+          <div class="trip-desc">Camping ceria dan santai di tepi Danau Ranu Regulo yang syahdu dan asri.</div>
+          <div class="trip-price">Mulai Rp 400.000 / orang</div>
+          <button class="btn-detail">Lihat Pilihan Paket</button>
+        </div>
+      </div>
+
+      <!-- 7. Drop Off Juanda -->
+      <div class="trip-card" onclick="openTripModal('drop-juanda')" data-images='["gallery/juanda1.jpg", "gallery/juanda2.jpg"]'>
+        <div class="card-img-container">
+          <img src="gallery/juanda1.jpg" alt="Drop Off Juanda Airport" class="card-img">
+        </div>
+        <div class="trip-info">
+          <div class="trip-title">Drop Off Juanda Airport</div>
+          <div class="trip-desc">Layanan antar jemput nyaman dan tepat waktu ke Bandara Juanda Surabaya.</div>
+          <div class="trip-price">Mulai Rp 550.000 / mobil</div>
+          <button class="btn-detail">Lihat Pilihan Paket</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- GALERI CUSTOMER SECTION -->
+  <div class="container" id="galeri-customer">
+    <div class="section-title">
+      <h2>Galeri Customer Kami</h2>
+      <p>Momen-momen keseruan liburan dan perjalanan tak terlupakan bersama Aligatour</p>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- 1. Customer Bromo -->
+      <div class="gallery-item" onclick="openBromoGallery()">
+        <img src="gallery/Gbromo1.jpg" id="bromoGalleryImg" alt="Galeri Bromo">
+        <div class="gallery-overlay">
+          <span class="trip-tag"><i class="fas fa-th"></i> Album Private Bromo (31 Foto)</span>
+        </div>
+      </div>
+
+      <!-- 2. Customer Tumpak Sewu -->
+      <div class="gallery-item" onclick="openTumpakGallery()">
+        <img src="gallery/Gwaterfall1.jpg" id="tumpakGalleryImg" alt="Galeri Tumpak Sewu">
+        <div class="gallery-overlay">
+          <span class="trip-tag"><i class="fas fa-th"></i> Album Tumpak Sewu (41 Foto)</span>
+        </div>
+      </div>
+
+      <!-- 3. City Tour Malang - Batu -->
+      <div class="gallery-item" onclick="openCityTourGallery()">
+        <img src="gallery/Gcitytour1.jpg" id="cityTourGalleryImg" alt="Galeri Malang Batu">
+        <div class="gallery-overlay">
+          <span class="trip-tag"><i class="fas fa-th"></i> Album City Tour (13 Foto)</span>
+        </div>
+      </div>
+
+      <!-- 4. Private Ranu Kumbolo -->
+      <div class="gallery-item" onclick="openRakumGallery()">
+        <img src="gallery/customer4.jpg" id="rakumGalleryImg" alt="Galeri Ranu Kumbolo">
+        <div class="gallery-overlay">
+          <span class="trip-tag"><i class="fas fa-th"></i> Album Ranu Kumbolo (47 Foto)</span>
+        </div>
+      </div>
+
+      <!-- 5. Camping Ranu Regulo -->
+      <div class="gallery-item">
+        <img src="gallery/customer5.jpg" alt="Galeri Ranu Regulo">
+        <div class="gallery-overlay">
+          <span class="trip-tag">Camping Ranu Regulo</span>
+        </div>
+      </div>
+
+      <!-- 6. Shuttle Ranu Pani -->
+      <div class="gallery-item" onclick="openShuttleGallery()">
+        <img src="gallery/Gshuttle1.jpg" id="shuttleGalleryImg" alt="Galeri Shuttle Ranupani">
+        <div class="gallery-overlay">
+          <span class="trip-tag"><i class="fas fa-th"></i> Album Shuttle RanuPani (34 Foto)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP MODAL DETAIL PAKET -->
+  <div id="tripModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeTripModal()">&times;</span>
+      <img id="modalImg" src="" alt="Paket Trip" class="modal-img">
+      <h2 id="modalTitle">Judul Paket</h2>
+      <p id="modalDesc" class="modal-desc">Deskripsi singkat paket trip.</p>
+
+      <!-- FORM PILIH TANGGAL KEBERANGKATAN -->
+      <div class="date-picker-section" style="max-width: 500px; margin: 0 auto 30px auto;">
+        <label for="tripDate"><i class="fas fa-calendar-alt"></i> Pilih Tanggal Keberangkatan Anda:</label>
+        <input type="date" id="tripDate" class="date-input" min="2026-08-12" onchange="updateWaLinks()" />
+      </div>
+
+      <div class="sub-package-section">
+        <h3>Pilih Varian Paket:</h3>
+        <div id="modalSubPackages" class="sub-package-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP ALBUM BROMO -->
+  <div id="galleryModal" class="modal" style="display:none;">
+    <div class="modal-content gallery-modal-content">
+      <span class="close-btn" onclick="closeGalleryModal()">&times;</span>
+      <div id="galleryAlbumView">
+        <h3 class="album-title"><i class="fas fa-images"></i> Album Foto Trip Bromo (31 Foto)</h3>
+        <p class="album-subtitle">Klik salah satu foto di bawah untuk memperbesar</p>
+        <div id="albumGridContainer" class="album-grid"></div>
+      </div>
+      <div id="gallerySingleView" style="display: none;">
+        <div class="lightbox-top-bar">
+          <button class="btn-back-album" onclick="showAlbumView()"><i class="fas fa-arrow-left"></i> Kembali ke Album</button>
+        </div>
+        <div class="lightbox-container">
+          <button class="nav-btn prev-btn" onclick="changeGalleryImg(-1)"><i class="fas fa-chevron-left"></i></button>
+          <img id="lightboxImg" src="gallery/Gbromo1.jpg" alt="Galeri Bromo" />
+          <button class="nav-btn next-btn" onclick="changeGalleryImg(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div id="galleryCounter" class="gallery-counter">Foto 1 dari 31</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP ALBUM TUMPAK SEWU -->
+  <div id="tumpakGalleryModal" class="modal" style="display:none;">
+    <div class="modal-content gallery-modal-content">
+      <span class="close-btn" onclick="closeTumpakGalleryModal()">&times;</span>
+      <div id="tumpakAlbumView">
+        <h3 class="album-title"><i class="fas fa-images"></i> Album Foto Trip Tumpak Sewu (41 Foto)</h3>
+        <p class="album-subtitle">Klik salah satu foto di bawah untuk memperbesar</p>
+        <div id="tumpakAlbumGridContainer" class="album-grid"></div>
+      </div>
+      <div id="tumpakSingleView" style="display: none;">
+        <div class="lightbox-top-bar">
+          <button class="btn-back-album" onclick="showTumpakAlbumView()"><i class="fas fa-arrow-left"></i> Kembali ke Album</button>
+        </div>
+        <div class="lightbox-container">
+          <button class="nav-btn prev-btn" onclick="changeTumpakGalleryImg(-1)"><i class="fas fa-chevron-left"></i></button>
+          <img id="tumpakLightboxImg" src="gallery/Gwaterfall1.jpg" alt="Galeri Tumpak Sewu" />
+          <button class="nav-btn next-btn" onclick="changeTumpakGalleryImg(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div id="tumpakGalleryCounter" class="gallery-counter">Foto 1 dari 41</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP ALBUM CITY TOUR -->
+  <div id="cityTourGalleryModal" class="modal" style="display:none;">
+    <div class="modal-content gallery-modal-content">
+      <span class="close-btn" onclick="closeCityTourGalleryModal()">&times;</span>
+      <div id="cityTourAlbumView">
+        <h3 class="album-title"><i class="fas fa-images"></i> Album Foto City Tour Malang - Batu (13 Foto)</h3>
+        <p class="album-subtitle">Klik salah satu foto di bawah untuk memperbesar</p>
+        <div id="cityTourAlbumGridContainer" class="album-grid"></div>
+      </div>
+      <div id="cityTourSingleView" style="display: none;">
+        <div class="lightbox-top-bar">
+          <button class="btn-back-album" onclick="showCityTourAlbumView()"><i class="fas fa-arrow-left"></i> Kembali ke Album</button>
+        </div>
+        <div class="lightbox-container">
+          <button class="nav-btn prev-btn" onclick="changeCityTourGalleryImg(-1)"><i class="fas fa-chevron-left"></i></button>
+          <img id="cityTourLightboxImg" src="gallery/Gcitytour1.jpg" alt="Galeri City Tour" />
+          <button class="nav-btn next-btn" onclick="changeCityTourGalleryImg(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div id="cityTourGalleryCounter" class="gallery-counter">Foto 1 dari 13</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP ALBUM SHUTTLE RANUPANI -->
+  <div id="shuttleGalleryModal" class="modal" style="display:none;">
+    <div class="modal-content gallery-modal-content">
+      <span class="close-btn" onclick="closeShuttleGalleryModal()">&times;</span>
+      <div id="shuttleAlbumView">
+        <h3 class="album-title"><i class="fas fa-images"></i> Album Foto Shuttle Ranupani (34 Foto)</h3>
+        <p class="album-subtitle">Klik salah satu foto di bawah untuk memperbesar</p>
+        <div id="shuttleAlbumGridContainer" class="album-grid"></div>
+      </div>
+      <div id="shuttleSingleView" style="display: none;">
+        <div class="lightbox-top-bar">
+          <button class="btn-back-album" onclick="showShuttleAlbumView()"><i class="fas fa-arrow-left"></i> Kembali ke Album</button>
+        </div>
+        <div class="lightbox-container">
+          <button class="nav-btn prev-btn" onclick="changeShuttleGalleryImg(-1)"><i class="fas fa-chevron-left"></i></button>
+          <img id="shuttleLightboxImg" src="gallery/Gshuttle1.jpg" alt="Galeri Shuttle Ranupane" />
+          <button class="nav-btn next-btn" onclick="changeShuttleGalleryImg(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div id="shuttleGalleryCounter" class="gallery-counter">Foto 1 dari 34</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP ALBUM RANU KUMBOLO -->
+  <div id="rakumGalleryModal" class="modal" style="display:none;">
+    <div class="modal-content gallery-modal-content">
+      <span class="close-btn" onclick="closeRakumGalleryModal()">&times;</span>
+      <div id="rakumAlbumView">
+        <h3 class="album-title"><i class="fas fa-images"></i> Album Foto Trip Ranu Kumbolo (47 Foto)</h3>
+        <p class="album-subtitle">Klik salah satu foto di bawah untuk memperbesar</p>
+        <div id="rakumAlbumGridContainer" class="album-grid"></div>
+      </div>
+      <div id="rakumSingleView" style="display: none;">
+        <div class="lightbox-top-bar">
+          <button class="btn-back-album" onclick="showRakumAlbumView()"><i class="fas fa-arrow-left"></i> Kembali ke Album</button>
+        </div>
+        <div class="lightbox-container">
+          <button class="nav-btn prev-btn" onclick="changeRakumGalleryImg(-1)"><i class="fas fa-chevron-left"></i></button>
+          <img id="rakumLightboxImg" src="gallery/Grakum1.jpg" alt="Galeri Ranu Kumbolo" />
+          <button class="nav-btn next-btn" onclick="changeRakumGalleryImg(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div id="rakumGalleryCounter" class="gallery-counter">Foto 1 dari 47</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Aligatour and Travel</h3>
+        <p>Partner perjalanan terbaik Anda untuk mengeksplor keindahan Malang, Bromo, Semeru, dan sekitarnya.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/aligatour.malang?igsh=M290aG9iNzB3ZThs" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@aligatourtravel?_r=1&_t=ZS-98MLfxEqzA1" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="https://wa.me/628563532918" target="_blank" title="WhatsApp Admin"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:Aligatour.malang@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h3>Hubungi Kami</h3>
+        <ul class="contact-list">
+          <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/628563532918" target="_blank">+62 856-3532-918 (Admin)</a></li>
+          <li><i class="fas fa-envelope"></i> <a href="mailto:Aligatour.malang@gmail.com">Aligatour.malang@gmail.com</a></li>
+          <li><i class="fas fa-map-marker-alt"></i> Jl. Royal Park River I, Pandanwangi, Kec. Blimbing, Kota Malang, Jawa Timur, Indonesia</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Aligatour and Travel. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- File JavaScript Terpisah -->
+  <script src="script.js"></script>
+</body>
+</html>
